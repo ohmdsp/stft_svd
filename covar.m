@@ -40,12 +40,12 @@ ed = d*x;
 
 for k=1:p
 
-    if (rho_f <= 0) | (rho_b <= 0)
+    if (rho_f <= 0) || (rho_b <= 0)
        error('A prediction squared error was less than or equal to zero.')
     end
     gam = 1 - real(ec(n-k+1));                          % eq (8.D.29)
     del = 1 - real(ed(1));                              % eq (8.D.28)
-    if (gam <= 0) | (gam > 1) | (del <= 0) | (del > 1)
+    if (gam <= 0) || (gam > 1) || (del <= 0) || (del > 1)
        error('GAM or DEL gain factor not in range 0 to 1.')
     end
 
@@ -93,12 +93,12 @@ for k=1:p
     [ecc,ec_k] = splitoff(ec,'top');
     [edd,ed_n] = splitoff(ed,'bottom');
 
-    if (rho_f <= 0) | (rho_b <= 0)
+    if (rho_f <= 0) || (rho_b <= 0)
        error('A prediction squared error was less than or equal to zero.')
     end
     gam = 1 - real(ecc(n-k));                           % eq (8.D.29)
     del = 1 - real(edd(1));                             % eq (8.D.28)
-    if (gam <= 0) | (gam > 1) | (del <= 0) | (del > 1)
+    if (gam <= 0) || (gam > 1) || (del <= 0) || (del > 1)
         error('GAM or DEL gain factor not in range 0 to 1.')
     end
 

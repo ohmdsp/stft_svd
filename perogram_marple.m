@@ -1,10 +1,10 @@
-function psd=perogram(num_psd,window,overlap,seg_size,T,x,y)
+function psd=perogram_marple(num_psd,window,overlap,seg_size,T,x,y)
 
 % Classical periodogram auto/cross power spectral density estimate by Welch
 % procedure, eqs. (5.39),(5.40),(5.43).                              Version 1.0
 %
-%    Auto:   psd=perogram(num_psd,window,overlap,seg_size,T,x)
-%    Cross:  psd=perogram(num_psd,window,overlap,seg_size,T,x,y)
+%    Auto:   psd=perogram_marple(num_psd,window,overlap,seg_size,T,x)
+%    Cross:  psd=perogram_marple(num_psd,window,overlap,seg_size,T,x,y)
 %
 % num_psd  -- number of psd vector elements (must be power of 2);
 %             frequency spacing between elements is F = 1/(num_psd*T)
@@ -26,11 +26,16 @@ if nargin == 7
     end
 end
 if seg_size > length(x)
+    error(['Seg_size cannot exceed the data length = ',int2str(length(x))])
+end
+if seg_size > num_psd
     error(['Seg_size cannot exceed num_psd = ',int2str(num_psd)])
 end
-if (overlap < 0) | (overlap >= seg_size)
-    error(['Out of range: 0 <= overlap <',int2str(seg_size)])
+if (overlap < 0) || (overlap >= seg_size)
+    error(['Out of range: 0 <= overlap < ',int2str(seg_size)])
 end
+x = x(:);
+if nargin == 7, y = y(:); end
 shift = seg_size - overlap;
 num_segs = fix(( length(x) - seg_size )/shift) + 1;
 psd = zeros(num_psd,1);
@@ -46,7 +51,7 @@ else
 end
 % Wind  could also be specified as one of the following from the MATLAB Signal
 % Processing Toolbox:
-%   wind = barlett(seg_size);
+%   wind = bartlett(seg_size);
 %   wind = blackman(seg_size);
 %   wind = chebwin(seg_size,sidelobe level in db);
 %   wind = hanning(seg_size);
